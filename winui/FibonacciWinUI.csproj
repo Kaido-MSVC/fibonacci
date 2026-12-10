@@ -11,7 +11,7 @@
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DefaultLanguage>zh-TW</DefaultLanguage>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Copyright>Copyright (c) 2026 Kaido-MSVC</Copyright>
     <NativeOutputDir>$(MSBuildProjectDirectory)\obj\native\$(Configuration)</NativeOutputDir>
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
@@ -52,8 +52,7 @@
 
   <ItemGroup>
     <Content Include="Assets\AppIcon.ico" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="$(NativeOutputDir)\FibonacciNative.dll" Link="FibonacciNative.dll"
-             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(NativeOutputDir)\FibonacciNative.dll" Link="FibonacciNative.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 
@@ -75,14 +74,14 @@
     <PropertyGroup> above to opt out.
   -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" Version="0.8.0">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" Condition="'$(FibonacciPortable)' != 'true'" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" Condition="'$(FibonacciPortable)' == 'true'" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.7.0" Condition="'$(FibonacciPortable)' == 'true'" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" Condition="'$(FibonacciPortable)' != 'true'" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" Condition="'$(FibonacciPortable)' == 'true'" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.7.2" Condition="'$(FibonacciPortable)' == 'true'" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
   </ItemGroup>
 
@@ -103,13 +102,11 @@
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug' And '$(FibonacciPortable)' != 'true'">True</PublishTrimmed>
   </PropertyGroup>
   <Target Name="ValidateNativeArchitecture" BeforeTargets="PrepareForBuild">
-    <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' Or '$(PlatformTarget)' != 'x64'"
-           Text="The native Fibonacci engine requires win-x64." />
+    <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' Or '$(PlatformTarget)' != 'x64'" Text="The native Fibonacci engine requires win-x64." />
   </Target>
 
   <!-- Rebuild this one translation unit so Boost replacements with preserved timestamps are included. -->
-  <Target Name="BuildNativeFibonacci" BeforeTargets="PrepareForBuild" DependsOnTargets="ValidateNativeArchitecture"
-          Condition="'$(DesignTimeBuild)' != 'true'">
+  <Target Name="BuildNativeFibonacci" BeforeTargets="PrepareForBuild" DependsOnTargets="ValidateNativeArchitecture" Condition="'$(DesignTimeBuild)' != 'true'">
     <Exec Command="&quot;$(MSBuildProjectDirectory)\build-native.cmd&quot; &quot;$(NativeOutputDir)&quot;" />
     <ItemGroup>
       <FileWrites Include="$(NativeOutputDir)\FibonacciNative.*;$(NativeOutputDir)\fibonacci_native.obj" />

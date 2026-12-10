@@ -1,6 +1,6 @@
 # 費波那契數列計算器 WinUI 3 版
 
-這個專案使用 C#、XAML、.NET 11 和 Windows App SDK 2.7.0。`FibonacciNative.dll` 使用 C++23 和 Boost.Multiprecision 1.92.0，直接編入根目錄的 `fibonacci_core.hpp`，沿用 Fast Doubling 演算法及輸入解析規則。
+這個專案使用 C#、XAML、.NET 11 和 Windows App SDK 2.7.2。`FibonacciNative.dll` 使用 C++23 和 Boost.Multiprecision 1.92.0，直接編入根目錄的 `fibonacci_core.hpp`，沿用 Fast Doubling 演算法及輸入解析規則。
 
 ## 建置與啟動
 
@@ -36,4 +36,4 @@ dotnet publish .\FibonacciWinUI.csproj -c Release -r win-x64 -p:Platform=x64 -p:
 
 ### 二進位散布
 
-舊版 1.0.0 單檔 ZIP 供本機測試。1.0.1 是資料夾式 ZIP，移除 Windows ML、AI 等未使用的套件。含微軟再散布元件的公開下載仍需處理下游散布者與外部使用者的條款同意方式。請查閱[隨包第三方授權與散布條件](portable/THIRD-PARTY-NOTICES.md)。
+舊版 1.0.0 單檔 ZIP 供本機測試。1.0.1 是資料夾式 ZIP，移除 Windows ML、AI 等未使用的套件。1.0.2 改用 .NET 11.0.1 安全性更新及 Windows App SDK 2.7.2，功能不變。含微軟再散布元件的公開下載仍需處理下游散布者與外部使用者的條款同意方式。請查閱[隨包第三方授權與散布條件](portable/THIRD-PARTY-NOTICES.md)。

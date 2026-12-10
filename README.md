@@ -8,7 +8,7 @@ WinUI 3 版的啟動與 ZIP 封裝方式請參考 [WinUI 3 說明](winui/README.
 
 | 版本 | 公開原始碼 | 預先編譯成品 |
 | --- | --- | --- |
-| C# / WinUI 3 | 有 | [v1.0.1 Windows x64 Portable ZIP 與 SHA-256](https://github.com/Kaido-MSVC/fibonacci/releases/tag/v1.0.1) |
+| C# / WinUI 3 | 有 | [v1.0.2 Windows x64 Portable ZIP 與 SHA-256](https://github.com/Kaido-MSVC/fibonacci/releases/tag/v1.0.2) |
 | C++23 / Win32 GUI | 有 | 暫不提供，請自行建置 |
 | C++23 / CLI | 有 | 暫不提供，請自行建置 |
 
