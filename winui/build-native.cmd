@@ -12,9 +12,9 @@ set "LIBPATH="
 
 if "%~1"=="" exit /b 1
 set "nativeOut=%~f1"
-set "boostRoot=%LOCALAPPDATA%\Fibonacci\boost_1_92_0"
+set "boostRoot=%LOCALAPPDATA%\Fibonacci\boost_1_93_0"
 if not exist "%boostRoot%\boost\multiprecision\cpp_int.hpp" (
-    echo Verified Boost 1.92.0 headers are required. See the root README.md. 1>&2
+    echo Verified Boost 1.93.0 headers are required. See the root README.md. 1>&2
     exit /b 1
 )
 set "vswhere=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -43,7 +43,7 @@ if not exist "%nativeOut%\" goto :failed
 
 "%msvcBin%\cl.exe" /nologo /c /std:c++23 /utf-8 /EHsc /O2 /MT /W4 /WX /guard:cf /I"%boostRoot%" /Fo"%nativeOut%\fibonacci_native.obj" "%~dp0fibonacci_native.cpp"
 if errorlevel 1 goto :failed
-"%msvcBin%\link.exe" /NOLOGO /DLL /GUARD:CF /MANIFEST:EMBED /OUT:"%nativeOut%\FibonacciNative.dll" "%nativeOut%\fibonacci_native.obj" ole32.lib
+"%msvcBin%\link.exe" /NOLOGO /DLL /GUARD:CF /MANIFEST:EMBED /OUT:"%nativeOut%\FibonacciNative.dll" "%nativeOut%\fibonacci_native.obj"
 if errorlevel 1 goto :failed
 popd
 exit /b 0

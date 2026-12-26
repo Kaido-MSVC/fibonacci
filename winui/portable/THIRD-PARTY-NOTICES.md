@@ -4,12 +4,12 @@
 
 | 元件與來源版本 | ZIP 內的授權與聲明 |
 | --- | --- |
-| Boost.Multiprecision 1.92.0。標頭檔編譯至 `FibonacciNative.dll`。 | `licenses/Boost-1.92.0.txt` |
+| Boost.Multiprecision 1.93.0。標頭檔編譯至 `FibonacciNative.dll`。 | `licenses/Boost-1.93.0.txt` |
 | Microsoft WinUI 3 C# Blank App 範本 0.0.8-alpha。含衍生程式碼與應用程式圖示。 | `licenses/WinUI-Templates-MIT.txt` |
 | .NET 11.0.1 x64 執行階段與應用程式啟動器。 | `licenses/DotNet-11.0.1-LICENSE.txt`、`licenses/DotNet-11.0.1-THIRD-PARTY-NOTICES.txt` |
 | Windows App SDK 2.7.2，包括 WinUI、Foundation、InteractiveExperiences、DWrite 及 Base。各套件隨附的授權條文相同。 | `licenses/WindowsAppSDK-2.7.2-LICENSE.txt`、`licenses/WindowsAppSDK-2.7.2-NOTICE.txt`、`licenses/WinUI-2.7.2-NOTICE.txt` |
 | Windows SDK .NET 10.0.26100.86。`Microsoft.Windows.SDK.NET.dll` 和 `WinRT.Runtime.dll` 來自 `lib/net8.0`，以原始二進位檔附上。 | 隨包提供 Windows SDK 的授權及第三方聲明副本 `licenses/WindowsSDK-26100-LICENSE.rtf`、`licenses/WindowsSDK-26100-THIRD-PARTY-NOTICES.rtf`。套件指定的條款與清單見下方。 |
-| WebView2 SDK 1.0.3719.77。WinUI 依賴的 SDK DLL 與載入器。 | `licenses/WebView2-1.0.3719.77-LICENSE.txt`、`licenses/WebView2-1.0.3719.77-NOTICE.txt` |
+| WebView2 SDK 1.0.4443.33。WinUI 依賴的 SDK DLL 與載入器。 | `licenses/WebView2-1.0.4443.33-LICENSE.txt`、`licenses/WebView2-1.0.4443.33-NOTICE.txt` |
 
 `FibonacciNative.dll` 以 Visual Studio 2026 的 MSVC 14.52 編譯，使用 `/MT` 靜態連結 C/C++ 執行階段。相關條款見 [Visual Studio 2026 授權目錄](https://visualstudio.microsoft.com/license-terms/)與[再散布清單](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution)。
 

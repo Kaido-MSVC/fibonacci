@@ -21,11 +21,11 @@ public sealed partial class MainWindow : Window
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
-            presenter.PreferredMinimumWidth = (int)Math.Ceiling(470 * scale);
-            presenter.PreferredMinimumHeight = (int)Math.Ceiling(460 * scale);
+            presenter.PreferredMinimumWidth = (int)Math.Ceiling(760 * scale);
+            presenter.PreferredMinimumHeight = (int)Math.Ceiling(540 * scale);
         }
 
-        AppWindow.Resize(new SizeInt32((int)Math.Ceiling(660 * scale), (int)Math.Ceiling(550 * scale)));
+        AppWindow.Resize(new SizeInt32((int)Math.Ceiling(880 * scale), (int)Math.Ceiling(650 * scale)));
     }
 
     [LibraryImport("user32.dll")]

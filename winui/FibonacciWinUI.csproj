@@ -11,7 +11,7 @@
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DefaultLanguage>zh-TW</DefaultLanguage>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <Copyright>Copyright (c) 2026 Kaido-MSVC</Copyright>
     <NativeOutputDir>$(MSBuildProjectDirectory)\obj\native\$(Configuration)</NativeOutputDir>
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
@@ -36,7 +36,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\LICENSE" LogicalName="Fibonacci.License" />
-    <EmbeddedResource Include="..\licenses\Boost-1.92.0.txt" LogicalName="Fibonacci.BoostLicense" />
+    <EmbeddedResource Include="..\licenses\Boost-1.93.0.txt" LogicalName="Fibonacci.BoostLicense" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(FibonacciPortable)' != 'true'">
@@ -75,14 +75,17 @@
   -->
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" Version="0.8.0">
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261119100" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <PackageReference Include="System.Numerics.Tensors" Version="11.0.1" Condition="'$(FibonacciPortable)' != 'true'" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" Version="0.9.0">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" Condition="'$(FibonacciPortable)' != 'true'" />
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" Condition="'$(FibonacciPortable)' == 'true'" />
     <PackageReference Include="Microsoft.WindowsAppSDK.DWrite" Version="2.7.2" Condition="'$(FibonacciPortable)' == 'true'" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.9.0" />
   </ItemGroup>
 
   <!--

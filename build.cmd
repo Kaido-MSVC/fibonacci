@@ -9,9 +9,9 @@ set "_LINK_="
 set "INCLUDE="
 set "LIB="
 set "LIBPATH="
-set "boostRoot=%LOCALAPPDATA%\Fibonacci\boost_1_92_0"
+set "boostRoot=%LOCALAPPDATA%\Fibonacci\boost_1_93_0"
 if not exist "%boostRoot%\boost\multiprecision\cpp_int.hpp" (
-    echo Verified Boost 1.92.0 headers are required. See README.md. 1>&2
+    echo Verified Boost 1.93.0 headers are required. See README.md. 1>&2
     exit /b 1
 )
 set "vswhere=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"

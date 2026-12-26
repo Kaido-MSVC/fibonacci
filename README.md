@@ -6,9 +6,11 @@ WinUI 3 版的啟動與 ZIP 封裝方式請參考 [WinUI 3 說明](winui/README.
 
 ## 下載與發布狀態
 
+WinUI 3 v1.1.0 新增範圍數列、反向查詢、黃金比例、模數運算及 TXT、CSV 匯出。操作方式見 [WinUI 3 說明](winui/README.md) 與 [變更紀錄](CHANGELOG.md)。
+
 | 版本 | 公開原始碼 | 預先編譯成品 |
 | --- | --- | --- |
-| C# / WinUI 3 | 有 | [v1.0.2 Windows x64 Portable ZIP 與 SHA-256](https://github.com/Kaido-MSVC/fibonacci/releases/tag/v1.0.2) |
+| C# / WinUI 3 | 有 | [v1.1.0 Windows x64 Portable ZIP 與 SHA-256](https://github.com/Kaido-MSVC/fibonacci/releases/tag/v1.1.0) |
 | C++23 / Win32 GUI | 有 | 暫不提供，請自行建置 |
 | C++23 / CLI | 有 | 暫不提供，請自行建置 |
 
@@ -18,7 +20,7 @@ Win32 GUI 與 CLI 均已完成 MSVC x64 Release 建置及功能回歸驗收。�
 
 ## Windows 建置
 
-建置使用 Visual Studio 2026、MSVC x64 工具集 14.52、Windows SDK 10.0.28000.0 和 Boost 1.92.0。請從 [Boost 官方發行頁](https://www.boost.org/releases/1.92.0/) 取得 `boost_1_92_0.7z`，以 `Get-FileHash -Algorithm SHA256` 確認 SHA-256 為 `57f2ded2390068a44d88748425067e01a8c285257a4d9611d04ade9d8ec68615`，再解壓縮至 `%LOCALAPPDATA%\Fibonacci`。建置會從 `%LOCALAPPDATA%\Fibonacci\boost_1_92_0\boost` 讀取標頭檔。這個專案的 `cpp_int` 用法只需要 Boost 標頭檔。
+建置使用 Visual Studio 2026、MSVC x64 工具集 14.52、Windows SDK 10.0.28000.0 和 Boost 1.93.0。請從 [Boost 官方發行頁](https://www.boost.org/releases/1.93.0/) 取得 `boost_1_93_0.7z`，以 `Get-FileHash -Algorithm SHA256` 確認 SHA-256 為 `b36d8bd1c28374ecd2471e4cdf7a7b966e0bb707ac0e316a2228e4102a577ba8`，再解壓縮至 `%LOCALAPPDATA%\Fibonacci`。建置會從 `%LOCALAPPDATA%\Fibonacci\boost_1_93_0\boost` 讀取標頭檔。這個專案的 `cpp_int` 用法只需要 Boost 標頭檔。
 
 用 VS Code 開啟專案資料夾，按 `Ctrl+Shift+B` 執行預設建置工作。也可以在專案資料夾執行 `.\build.cmd`。兩種方式都會以完整路徑啟動 MSVC x64 的編譯器及連結器，產生已啟用 Control Flow Guard 的主控台版 `build\fibonacci.exe` 和 GUI 版 `build\fibonacci_gui.exe`。多帳戶電腦請將原始碼與建置產物放在可控制整段路徑寫入權限的位置，例如 `%LOCALAPPDATA%\Fibonacci\workspace`。
 
@@ -52,7 +54,7 @@ Win32 GUI 與 CLI 均已完成 MSVC x64 Release 建置及功能回歸驗收。�
 
 ## 授權
 
-本專案自行撰寫的原始碼採用 [MIT 授權](LICENSE)，著作權為 2026 Kaido-MSVC。Boost.Multiprecision 依 [Boost Software License 1.0](licenses/Boost-1.92.0.txt) 授權，建置時從本機讀取 Boost 標頭檔。
+本專案自行撰寫的原始碼採用 [MIT 授權](LICENSE)，著作權為 2026 Kaido-MSVC。Boost.Multiprecision 依 [Boost Software License 1.0](licenses/Boost-1.93.0.txt) 授權，建置時從本機讀取 Boost 標頭檔。
 
 WinUI 3 的部分專案檔與圖檔（含 AppIcon.ico）源自 Microsoft 的 [WinUI 3 C# Blank App 範本](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI.CSharp.Templates/0.0.8-alpha)。本專案保留 [Microsoft 著作權與 MIT 授權聲明](licenses/WinUI-Templates-MIT.txt)。
 
